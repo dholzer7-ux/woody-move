@@ -1,0 +1,7 @@
+// Hält die Oberfläche und die gespeicherten Karten für unterwegs bereit
+const V='woody-1.0-636ed7d9',F=["./", "web.js", "leaflet.js?v=1.0-636ed7d9", "core.js?v=1.0-636ed7d9", "move.js?v=1.0-636ed7d9", "water.js?v=1.0-636ed7d9", "amweg.js?v=1.0-636ed7d9", "planer.js?v=1.0-636ed7d9", "hilfe.js?v=1.0-636ed7d9", "app.js?v=1.0-636ed7d9", "webui.js?v=1.0-636ed7d9", "leaflet.css", "app.css", "b400.woff2", "b600.woff2", "b700.woff2", "bc.woff2", "logo.png", "icon-180.png", "regions.json", "manifest.webmanifest"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('woody-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
+ if(u.origin===location.origin){e.respondWith((async()=>{const c=await caches.open(V);if(e.request.mode==='navigate'){try{const r=await fetch(e.request,{signal:AbortSignal.timeout(4000)});if(r.ok)return r}catch(x){}return(await c.match('./'))||Response.error()}return(await c.match(e.request))||fetch(e.request)})());return}
+ if(u.hostname==='mapsneu.wien.gv.at'||u.hostname==='s3.amazonaws.com')e.respondWith((async()=>{const c=await caches.open('offline');return(await c.match(u.href))||fetch(e.request)})())});

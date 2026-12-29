@@ -1,12 +1,13 @@
 {
- "code": 3,
- "name": "0.3",
- "datei": "woody-move-0.3.apk",
- "sha256": "014b721ad9915a942e6ab534412935937e2ff547458025bfebe61a2e41f7e9a0",
- "groesse": 415097,
+ "code": 4,
+ "name": "0.4",
+ "datei": "woody-move-0.4.apk",
+ "sha256": "6cd46c5de8f7e365ece72cbb351087252709f1831f217a98e4646d4c29182ef5",
+ "groesse": 423350,
  "neu": [
-  "Paddeln auch auf Flüssen",
-  "Keine Sackgassen mehr bei der Suche",
-  "Updates direkt in der App"
+  "Einkehr und Orte am Weg, auch für Kinder, mit Webseite, Telefon und Öffnungszeiten",
+  "Pausentipp zur Essenszeit oder nach rund zwei Stunden",
+  "Wunschlänge in km, passende Runden kommen von selbst",
+  "Alle Zusätze einzeln ein- und ausschaltbar"
  ]
 }

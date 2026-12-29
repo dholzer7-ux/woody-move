@@ -1,13 +1,15 @@
 {
- "code": 4,
- "name": "0.4",
- "datei": "woody-move-0.4.apk",
- "sha256": "6cd46c5de8f7e365ece72cbb351087252709f1831f217a98e4646d4c29182ef5",
- "groesse": 423350,
+ "code": 5,
+ "name": "1.0",
+ "datei": "woody-move-1.0.apk",
+ "sha256": "52f3293b7c255e17d24f13ef427c2e29a547312608b81048dade502a78ff9691",
+ "groesse": 448049,
  "neu": [
-  "Einkehr und Orte am Weg, auch für Kinder, mit Webseite, Telefon und Öffnungszeiten",
-  "Pausentipp zur Essenszeit oder nach rund zwei Stunden",
-  "Wunschlänge in km, passende Runden kommen von selbst",
-  "Alle Zusätze einzeln ein- und ausschaltbar"
+  "Routenplaner mit Start, Ziel und Zwischenzielen, auch über Fähren und am Wasser",
+  "Halbtags, ganztags oder mehrtägig mit Etappen und Unterkünften",
+  "Fähren, Seilbahnen, Parkplatz, Bus und Bahn zu jeder Tour, dazu eine Packliste",
+  "Was ist passiert? Erste Schritte auch ohne Internet",
+  "Warnung vor Gewitter, Dunkelheit und dem letzten Bus",
+  "Einkehr und Orte am Weg, Wunschlänge und Schnellschalter"
  ]
 }

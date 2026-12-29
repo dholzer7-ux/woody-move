@@ -1,14 +1,14 @@
 'use strict';
 // Woody Move im Browser: dieselbe Oberfläche, hier mit den Mitteln des Browsers statt der Android-Brücke
 (()=>{
-const VERSION='1.0-636ed7d9',mem=new Map(),W={ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};window.WEB=W;
+const VERSION='1.1-d23c0ea6',mem=new Map(),W={ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};window.WEB=W;
 let db=null,watch=null,lock=null,sizeB=0,busyT=null;
 const ev=(k,v='')=>setTimeout(()=>window.__ev&&__ev(k,v),0),cb=(i,ok,t)=>window.__cb&&__cb(i,ok,t);
 const open=()=>new Promise((a,b)=>{const r=indexedDB.open('woody',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
 const put=(k,v)=>{mem.set(k,v);if(db){const t=db.transaction('s','readwrite');t.onabort=()=>ev('track','disk');t.objectStore('s').put(v,k)}return true};
 const del=k=>{mem.delete(k);if(db)db.transaction('s','readwrite').objectStore('s').delete(k)};
 const g=k=>mem.get(k);
-const HOSTS=['overpass-api.de','overpass.private.coffee','dataset.api.hub.geosphere.at','warnungen.zamg.at','api.met.no','avalanche.report','static.avalanche.report','static.lawinen-warnung.eu','nominatim.openstreetmap.org'];
+const HOSTS=['overpass-api.de','overpass.private.coffee','dataset.api.hub.geosphere.at','warnungen.zamg.at','api.met.no','avalanche.report','static.avalanche.report','static.lawinen-warnung.eu','nominatim.openstreetmap.org','valhalla1.openstreetmap.de'];
 const real=p=>{const m=/^\/(?:tile\/(karte|luft)|(dem))\/(\d+)\/(\d+)\/(\d+)$/.exec(p);return!m?null:m[2]?`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${m[3]}/${m[4]}/${m[5]}.png`:`https://mapsneu.wien.gv.at/basemap/${m[1]==='luft'?'bmaporthofoto30cm':'bmaphidpi'}/normal/google3857/${m[3]}/${m[5]}/${m[4]}.jpeg`};
 const total=async()=>{try{sizeB=g('_off')||0}catch(e){}};
 
@@ -64,6 +64,6 @@ const N=window.Native={
 const js=f=>new Promise((a,b)=>{const s=document.createElement('script');s.src=f;s.onload=a;s.onerror=()=>b(new Error(f));document.body.append(s)});
 (async()=>{try{db=await open();await new Promise((a,b)=>{const c=db.transaction('s').objectStore('s').openCursor();c.onsuccess=()=>{const r=c.result;if(r){mem.set(r.key,r.value);r.continue()}else a()};c.onerror=()=>b(c.error)})}catch(e){W.noStore=true}
  track=g('t_data')||'';if(g('t_on')){readRoute(g('t_route'));readTurns(g('t_turns'));wake()}navigator.storage?.persist?.().catch(()=>{});
- try{for(const f of['leaflet','core','move','water','amweg','planer','hilfe','app','webui'])await js(f+'.js?v='+VERSION)}catch(e){document.getElementById('view').innerHTML='<div class="pad"><h2>Woody Move lädt nicht</h2><p>Prüfe dein Internet und öffne die Seite noch einmal.</p></div>'}
+ try{for(const f of['leaflet','core','move','water','amweg','planer','hilfe','anreise','app','webui'])await js(f+'.js?v='+VERSION)}catch(e){document.getElementById('view').innerHTML='<div class="pad"><h2>Woody Move lädt nicht</h2><p>Prüfe dein Internet und öffne die Seite noch einmal.</p></div>'}
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 })();

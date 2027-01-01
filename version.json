@@ -1,15 +1,12 @@
 {
- "code": 6,
- "name": "1.1",
- "datei": "woody-move-1.1.apk",
- "sha256": "629ec814cfcf3ee7b911d3d42660b0bb672979523b1d48a8e768009d32e0975f",
- "groesse": 472688,
+ "code": 7,
+ "name": "1.2",
+ "datei": "woody-move-1.2.apk",
+ "sha256": "3a0bb80d5414c50fb099a140c9554a3b6a3f10bdec5b3e0a0b00a3a053f7d0a5",
+ "groesse": 476784,
  "neu": [
-  "Anreise mit Auto oder Öffis, mit Abfahrt, Kosten und Heimreise",
-  "Losfahren mit Google Maps, auch am Autobildschirm",
-  "Tour an Garmin Connect für die Uhr",
-  "Parkplatz, Tanken, Pausen und Parkzeit",
-  "Reiseplan über mehrere Tage, nach Wetter geordnet",
-  "Tages-Check am Vorabend, Plan B und Packliste fürs Auto"
+  "Einfach losgehen: Weg ohne Plan aufzeichnen",
+  "Hotspots in deiner Nähe mit einem Tipp",
+  "Fünf Kartenansichten, auch Satellit und Gelände"
  ]
 }

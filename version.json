@@ -1,11 +1,12 @@
 {
- "code": 9,
- "name": "1.4",
- "datei": "woody-move-1.4.apk",
- "sha256": "b3fad7a7cd44b60a62f1de2477335edb1b133b97151b165d82cc340b2b1069dd",
- "groesse": 485040,
+ "code": 10,
+ "name": "1.5",
+ "datei": "woody-move-1.5.apk",
+ "sha256": "8f4a4acd03379f942ebbec92a829fcab3c33e85e766b8a2f30071c91eb842a5b",
+ "groesse": 489136,
  "neu": [
-  "Updates werden sofort gefunden",
-  "Unter „Ich“ siehst du, ob wirklich die neueste Version läuft"
+  "Länger auf eine Tour, einen geplanten Tag oder eine Aufzeichnung drücken: Ändern, Löschen oder Abbrechen",
+  "Datum, Anreise, Route und Namen nachträglich ändern",
+  "Vor dem Löschen fragt Woody noch einmal nach"
  ]
 }

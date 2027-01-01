@@ -1,7 +1,7 @@
 'use strict';
 // Woody Move im Browser: dieselbe Oberfläche, hier mit den Mitteln des Browsers statt der Android-Brücke
 (()=>{
-const VERSION='1.1-d23c0ea6',mem=new Map(),W={ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};window.WEB=W;
+const VERSION='1.2-8559212f',mem=new Map(),W={ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};window.WEB=W;W.kach=k=>kachel(k);
 let db=null,watch=null,lock=null,sizeB=0,busyT=null;
 const ev=(k,v='')=>setTimeout(()=>window.__ev&&__ev(k,v),0),cb=(i,ok,t)=>window.__cb&&__cb(i,ok,t);
 const open=()=>new Promise((a,b)=>{const r=indexedDB.open('woody',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
@@ -9,7 +9,8 @@ const put=(k,v)=>{mem.set(k,v);if(db){const t=db.transaction('s','readwrite');t.
 const del=k=>{mem.delete(k);if(db)db.transaction('s','readwrite').objectStore('s').delete(k)};
 const g=k=>mem.get(k);
 const HOSTS=['overpass-api.de','overpass.private.coffee','dataset.api.hub.geosphere.at','warnungen.zamg.at','api.met.no','avalanche.report','static.avalanche.report','static.lawinen-warnung.eu','nominatim.openstreetmap.org','valhalla1.openstreetmap.de'];
-const real=p=>{const m=/^\/(?:tile\/(karte|luft)|(dem))\/(\d+)\/(\d+)\/(\d+)$/.exec(p);return!m?null:m[2]?`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${m[3]}/${m[4]}/${m[5]}.png`:`https://mapsneu.wien.gv.at/basemap/${m[1]==='luft'?'bmaporthofoto30cm':'bmaphidpi'}/normal/google3857/${m[3]}/${m[5]}/${m[4]}.jpeg`};
+const KL={karte:'bmaphidpi/normal',luft:'bmaporthofoto30cm/normal',hoehe:'bmapgrau/normal',gel:'bmapgelaende/grau',ober:'bmapoberflaeche/grau',namen:'bmapoverlay/normal'},kachel=k=>`https://mapsneu.wien.gv.at/basemap/${KL[k]}/google3857/{z}/{y}/{x}.${k==='namen'||k==='hoehe'?'png':'jpeg'}`;
+const real=p=>{const m=/^\/(?:tile\/([a-z]+)|(dem))\/(\d+)\/(\d+)\/(\d+)$/.exec(p);return!m||m[1]&&!KL[m[1]]?null:m[2]?`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${m[3]}/${m[4]}/${m[5]}.png`:kachel(m[1]).replace('{z}',m[3]).replace('{x}',m[4]).replace('{y}',m[5])};
 const total=async()=>{try{sizeB=g('_off')||0}catch(e){}};
 
 // ---------- Aufzeichnung: läuft nur, solange die Seite sichtbar ist ----------

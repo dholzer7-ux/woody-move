@@ -1,7 +1,7 @@
 'use strict';
 // Woody Move im Browser: dieselbe Oberfläche, hier mit den Mitteln des Browsers statt der Android-Brücke
 (()=>{
-const VERSION='1.5-f5fcec69',mem=new Map(),W={ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};window.WEB=W;W.kach=k=>kachel(k);
+const VERSION='1.6-6241b91c',mem=new Map(),W={ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};window.WEB=W;W.kach=k=>kachel(k);
 let db=null,watch=null,lock=null,sizeB=0,busyT=null;
 const ev=(k,v='')=>setTimeout(()=>window.__ev&&__ev(k,v),0),cb=(i,ok,t)=>window.__cb&&__cb(i,ok,t);
 const open=()=>new Promise((a,b)=>{const r=indexedDB.open('woody',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
@@ -65,6 +65,6 @@ const N=window.Native={
 const js=f=>new Promise((a,b)=>{const s=document.createElement('script');s.src=f;s.onload=a;s.onerror=()=>b(new Error(f));document.body.append(s)});
 (async()=>{try{db=await open();await new Promise((a,b)=>{const c=db.transaction('s').objectStore('s').openCursor();c.onsuccess=()=>{const r=c.result;if(r){mem.set(r.key,r.value);r.continue()}else a()};c.onerror=()=>b(c.error)})}catch(e){W.noStore=true}
  track=g('t_data')||'';if(g('t_on')){readRoute(g('t_route'));readTurns(g('t_turns'));wake()}navigator.storage?.persist?.().catch(()=>{});
- try{for(const f of['leaflet','core','move','water','amweg','planer','hilfe','anreise','handbuch','app','webui'])await js(f+'.js?v='+VERSION)}catch(e){document.getElementById('view').innerHTML='<div class="pad"><h2>Woody Move lädt nicht</h2><p>Prüfe dein Internet und öffne die Seite noch einmal.</p></div>'}
+ try{for(const f of['leaflet','core','move','water','amweg','planer','hilfe','anreise','satz','handbuch','app','webui'])await js(f+'.js?v='+VERSION)}catch(e){document.getElementById('view').innerHTML='<div class="pad"><h2>Woody Move lädt nicht</h2><p>Prüfe dein Internet und öffne die Seite noch einmal.</p></div>'}
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 })();

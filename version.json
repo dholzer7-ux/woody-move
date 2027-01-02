@@ -1,13 +1,12 @@
 {
- "code": 11,
- "name": "1.6",
- "datei": "woody-move-1.6.apk",
- "sha256": "bf5d334b08085e3177859a1be29527a894d226224eab33022a90bfbf7142022b",
- "groesse": 505580,
+ "code": 12,
+ "name": "1.7",
+ "datei": "woody-move-1.7.apk",
+ "sha256": "5073ed831b85700ef4edf9c1c10f69d195c1954e91443e54fd43d2b39676c207",
+ "groesse": 513834,
  "neu": [
-  "Ganzen Tag in einem Satz ansagen: Uhrzeit, Startort, Anreise, Ziel und Sportart",
-  "Fehlt etwas, fragt Woody nach. Den Plan siehst du vor dem Speichern",
-  "Geplante Tage per Sprache verschieben, ändern oder löschen",
-  "Am Fluss hinauf paddeln, mit Hinweisen auf Strömung, Wehre und Kraftwerke"
+  "Genaue Wetterdaten: Niederschlag in mm, Wind, Böen und mehr, tippe auf einen Tag oder eine Uhrzeit",
+  "Gefahren-Check beim Planen: Unwetterwarnungen und Wetter für Fahrt, Ziel und Weg",
+  "Was nicht prüfbar ist, sagt Woody ausdrücklich"
  ]
 }
